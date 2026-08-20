@@ -1,0 +1,160 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rapls/sitemap",
+	"title": "Sitemap",
+	"category": "widgets",
+	"icon": "networking",
+	"description": "A table of contents for the whole site.",
+	"textdomain": "rapls-sitemap",
+	"supports": {
+		"html": false,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"attributes": {
+		"source": {
+			"type": "string",
+			"default": ""
+		},
+		"sections": {
+			"type": "string",
+			"default": ""
+		},
+		"menu": {
+			"type": "string",
+			"default": ""
+		},
+		"postTypes": {
+			"type": "string",
+			"default": ""
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": ""
+		},
+		"childOf": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeIds": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeTerms": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeUsers": {
+			"type": "string",
+			"default": ""
+		},
+		"dateAfter": {
+			"type": "string",
+			"default": ""
+		},
+		"dateBefore": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeCurrent": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeProtected": {
+			"type": "string",
+			"default": ""
+		},
+		"excludeNoindex": {
+			"type": "string",
+			"default": ""
+		},
+		"termMode": {
+			"type": "string",
+			"default": ""
+		},
+		"depth": {
+			"type": "number",
+			"default": -1
+		},
+		"number": {
+			"type": "number",
+			"default": -1
+		},
+		"perCategory": {
+			"type": "number",
+			"default": -1
+		},
+		"orderby": {
+			"type": "string",
+			"default": ""
+		},
+		"order": {
+			"type": "string",
+			"default": ""
+		},
+		"termOrderby": {
+			"type": "string",
+			"default": ""
+		},
+		"termOrder": {
+			"type": "string",
+			"default": ""
+		},
+		"design": {
+			"type": "string",
+			"default": ""
+		},
+		"listType": {
+			"type": "string",
+			"default": ""
+		},
+		"showHome": {
+			"type": "string",
+			"default": ""
+		},
+		"groupByTerm": {
+			"type": "string",
+			"default": ""
+		},
+		"nestTerms": {
+			"type": "string",
+			"default": ""
+		},
+		"sectionHeadings": {
+			"type": "string",
+			"default": ""
+		},
+		"linkHeadings": {
+			"type": "string",
+			"default": ""
+		},
+		"linkParents": {
+			"type": "string",
+			"default": ""
+		},
+		"showDate": {
+			"type": "string",
+			"default": ""
+		},
+		"showExcerpt": {
+			"type": "string",
+			"default": ""
+		},
+		"showCount": {
+			"type": "string",
+			"default": ""
+		},
+		"nofollow": {
+			"type": "string",
+			"default": ""
+		},
+		"menuHeadings": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"editorScript": "rapls-sitemap-block"
+}

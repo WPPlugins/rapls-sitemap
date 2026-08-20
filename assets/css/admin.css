@@ -1,0 +1,602 @@
+/*
+ * Settings screen styling. Loaded only on this plugin's own screen.
+ *
+ * Neither the tabs nor the collapsing needs JavaScript — the family ships no
+ * build toolchain, and both are things the platform already does. The panels
+ * are `<details>`, which brings its own role and keyboard handling; the tabs
+ * are two radio buttons outside the form, so nothing about which one is open
+ * ever reaches the option. Everything below is appearance.
+ */
+
+/* --- tabs ---------------------------------------------------------------- */
+
+/*
+ * Two radio buttons and a sibling selector, for the same reasons the sections
+ * collapse that way. They sit outside the form, so which tab is open is never
+ * posted, and the pane that is out of view is hidden with `display` — which a
+ * browser still submits. That is what makes one Save button correct for both
+ * tabs: a hidden field posts, a disabled one does not.
+ */
+
+.rapls-tab-input {
+	/* Moved out of sight rather than `display: none`, which would drop it out of
+	   the tab order and leave the labels unreachable from the keyboard. */
+	border: 0;
+	clip-path: inset( 50% );
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+.rapls-tabs {
+	margin-bottom: 1.5em;
+}
+
+/* The tabs float, so the bar has to contain them or its own border rides up. */
+.rapls-tabs::after {
+	clear: both;
+	content: "";
+	display: table;
+}
+
+.rapls-tabs .nav-tab {
+	cursor: pointer;
+}
+
+/* WordPress marks the current tab by adding `nav-tab-active` in PHP, which CSS
+   cannot do. These are that class's declarations, driven by the radio. */
+#rapls-sitemap-tab-basic:checked ~ .rapls-tabs .rapls-tab--basic,
+#rapls-sitemap-tab-advanced:checked ~ .rapls-tabs .rapls-tab--advanced {
+	background: #f0f0f1;
+	border-bottom: 1px solid #f0f0f1;
+	color: #000;
+}
+
+/* The control itself is out of sight, so focus has to show on its label or a
+   keyboard user cannot tell where they are. */
+#rapls-sitemap-tab-basic:focus-visible ~ .rapls-tabs .rapls-tab--basic,
+#rapls-sitemap-tab-advanced:focus-visible ~ .rapls-tabs .rapls-tab--advanced {
+	box-shadow: 0 0 0 2px #2271b1;
+	outline: 2px solid transparent;
+}
+
+#rapls-sitemap-tab-basic:checked ~ form .rapls-pane--advanced,
+#rapls-sitemap-tab-advanced:checked ~ form .rapls-pane--basic {
+	display: none;
+}
+
+.rapls-pane__lead {
+	margin: 0 0 0.5em;
+	max-width: 64em;
+}
+
+/* The first panel of a tab already has the tab bar above it. */
+.rapls-pane > .rapls-section:first-child {
+	margin-top: 1em;
+}
+
+/* --- collapsible sections ------------------------------------------------ */
+
+/*
+ * `<details>` and `<summary>`, not a checkbox. A checkbox on a settings form
+ * reads as "on or off" to everybody who has ever used one, and eight of them
+ * down a tab read as eight more things to decide. A chevron reads as "there is
+ * more under here" and nothing else. The element also brings its own role and
+ * its own keyboard handling, neither of which had to be built.
+ */
+
+.rapls-section {
+	margin-top: 2em;
+}
+
+.rapls-section__summary {
+	cursor: pointer;
+	/* Both are needed: the standard property, and WebKit's own triangle. */
+	list-style: none;
+	padding: 0.15em 0 0.15em 1.5em;
+	position: relative;
+}
+
+.rapls-section__summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Two borders of a square, rotated — no glyph, no font, and it takes the text
+   colour with it. */
+.rapls-section__summary::before {
+	border-bottom: 2px solid currentColor;
+	border-right: 2px solid currentColor;
+	content: "";
+	height: 0.42em;
+	left: 0.3em;
+	position: absolute;
+	top: 0.62em;
+	transform: rotate(-45deg);
+	width: 0.42em;
+}
+
+.rapls-section[open] > .rapls-section__summary::before {
+	top: 0.5em;
+	transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.rapls-section__summary::before {
+		transition: transform 120ms ease;
+	}
+}
+
+/* The summary is what takes focus, so it is what has to show it. */
+.rapls-section__summary:focus-visible {
+	border-radius: 2px;
+	box-shadow: 0 0 0 2px #2271b1;
+	outline: 2px solid transparent;
+}
+
+.rapls-section__title {
+	display: inline;
+	font-size: 1.15em;
+	margin: 0;
+	padding: 0;
+}
+
+.rapls-section__hint {
+	color: #646970;
+	font-size: 13px;
+	font-style: normal;
+	font-weight: 400;
+	margin-left: 0.5em;
+}
+
+.rapls-section[open] > .rapls-section__body {
+	border-left: 3px solid #dcdcde;
+	margin: 0.5em 0 0 0.5em;
+	padding-left: 1.25em;
+}
+
+/* --- the text-size slider -------------------------------------------------- */
+
+.rapls-scale {
+	/* Wide enough that five steps are five distinguishable places to stop, and
+	   narrow enough that the labels underneath do not sprawl. */
+	max-width: 26em;
+}
+
+.rapls-scale__slider {
+	display: block;
+	margin: 0;
+	width: 100%;
+}
+
+/* The labels sit under the track rather than in the `<datalist>`: browsers
+   draw datalist ticks as unlabelled notches, and several draw nothing. */
+.rapls-scale__ticks {
+	color: #646970;
+	display: flex;
+	font-size: 11px;
+	justify-content: space-between;
+	line-height: 1.4;
+	list-style: none;
+	margin: 0.25em 0 0;
+	padding: 0;
+}
+
+.rapls-scale__ticks li {
+	flex: 1 1 0;
+	text-align: center;
+}
+
+/* The thumb stops flush with each end of the track, so the outer two labels
+   line up with it only when they hug the edges too. */
+.rapls-scale__ticks li:first-child {
+	text-align: left;
+}
+
+.rapls-scale__ticks li:last-child {
+	text-align: right;
+}
+
+.rapls-scale__now {
+	display: inline-block;
+	font-weight: 600;
+	margin-top: 0.4em;
+}
+
+.rapls-scale__note code {
+	padding: 0 4px;
+}
+
+/* --- number-and-unit pairs ------------------------------------------------ */
+
+.rapls-field {
+	display: inline-flex;
+	align-items: stretch;
+	gap: 0.35em;
+	margin: 0 1.5em 0.6em 0;
+}
+
+.rapls-field__label {
+	align-self: center;
+	white-space: nowrap;
+}
+
+.rapls-field input[type="number"] {
+	/* Tall enough that the stepper is a real target rather than two hairlines.
+	   Firefox cannot be told how big to draw its spinner, so height is the only
+	   lever that works in every browser — the WebKit rules below then make it
+	   fill that height instead of floating in the middle. */
+	height: 36px;
+	padding: 0 0 0 8px;
+	width: 7.5em;
+}
+
+.rapls-field select {
+	height: 36px;
+}
+
+.rapls-field input[type="number"]::-webkit-outer-spin-button,
+.rapls-field input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: inner-spin-button;
+	/* WebKit hides the stepper until hover by default; on a settings screen it
+	   should be visibly there, because it is the point of the control. */
+	opacity: 1;
+	align-self: stretch;
+	cursor: pointer;
+	height: 36px;
+	margin: 0 0 0 6px;
+	width: 1.6em;
+}
+
+/* --- bullet controls ------------------------------------------------------ */
+
+/* `width`, not `min-width`: the inputs carry no `size` attribute, so without an
+   explicit width they fall back to the browser default of about 20 characters.
+   `size` is not the answer either — it counts half-width units, which clips a
+   full-width Japanese placeholder like 絵文字. */
+.rapls-field__emoji {
+	text-align: center;
+	width: 7em;
+}
+
+/* 22em is about 350px, which is wider than a phone in portrait. The width is
+   a preference; not overflowing the screen is not. */
+.rapls-field__icon {
+	max-width: 100%;
+	width: 22em;
+}
+
+/* --- support ------------------------------------------------------------- */
+
+.rapls-support {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	margin-top: 2.5em;
+	padding: 1.25em 1.5em;
+	text-align: center;
+}
+
+.rapls-support h2 {
+	margin-top: 0;
+}
+
+.rapls-support__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+	margin: 1em 0 0.75em;
+}
+
+.rapls-support__bmc,
+.rapls-support__review {
+	align-items: center;
+	border-radius: 5px;
+	display: inline-flex;
+	font-size: 14px;
+	font-weight: 600;
+	padding: 10px 20px;
+	text-decoration: none;
+	transition: background 0.2s ease;
+}
+
+.rapls-support__bmc {
+	background: #ffdd00;
+	color: #000;
+}
+
+.rapls-support__bmc:hover,
+.rapls-support__bmc:focus {
+	background: #e5c700;
+	color: #000;
+}
+
+.rapls-support__review {
+	background: #f0f0f1;
+	border: 1px solid #c3c4c7;
+	color: #2c3338;
+}
+
+.rapls-support__review:hover,
+.rapls-support__review:focus {
+	background: #e8e8e9;
+	color: #2c3338;
+}
+
+.rapls-support__icon {
+	font-size: 18px;
+	margin-right: 8px;
+}
+
+.rapls-support__note {
+	color: #646970;
+	margin-bottom: 0;
+}
+
+/* --- inline help panels --------------------------------------------------- */
+
+.rapls-help {
+	max-width: 46em;
+}
+
+.rapls-help h4 {
+	margin-bottom: 0.4em;
+}
+
+.rapls-help__markup {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	font-size: 12px;
+	line-height: 1.6;
+	margin: 0.75em 0;
+	overflow-x: auto;
+	padding: 0.9em 1em;
+}
+
+.rapls-help__table {
+	margin: 0.75em 0;
+}
+
+.rapls-help__table code {
+	white-space: nowrap;
+}
+
+/* A help panel is a disclosure inside a field, not a section of the page, so it
+   must not read as loudly as one. Matched by its own class rather than by
+   nesting, because one of them sits in a table cell that is not itself a
+   section. */
+.rapls-section--help {
+	margin-top: 0.75em;
+}
+
+.rapls-section--help > .rapls-section__summary .rapls-section__title {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.rapls-section--help[open] > .rapls-section__body {
+	border-left-color: #e5e5e5;
+	padding-left: 1em;
+}
+
+/* --- colour fields -------------------------------------------------------- */
+
+.rapls-field--color .rapls-field__color {
+	width: 10em;
+}
+
+.rapls-field__swatch {
+	/* A colour input draws its own chrome at wildly different sizes across
+	   browsers; a fixed box keeps it the same height as the text field. */
+	background: none;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	cursor: pointer;
+	height: 30px;
+	padding: 2px;
+	width: 38px;
+}
+
+.rapls-field__swatch::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.rapls-field__swatch::-webkit-color-swatch {
+	border: 0;
+	border-radius: 2px;
+}
+
+.rapls-field__swatch::-moz-color-swatch {
+	border: 0;
+	border-radius: 2px;
+}
+
+.rapls-field__clear {
+	align-self: center;
+	color: #787c82;
+	font-size: 16px;
+	line-height: 1;
+	padding: 0 0.2em;
+	text-decoration: none;
+}
+
+.rapls-field__clear:hover,
+.rapls-field__clear:focus {
+	color: #b32d2e;
+}
+
+/* --- emoji palette -------------------------------------------------------- */
+
+.rapls-field--emoji {
+	position: relative;
+}
+
+.rapls-field__pick {
+	font-size: 15px;
+	line-height: 1;
+	min-height: 30px;
+	padding: 0 0.5em;
+}
+
+.rapls-emoji {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	/* The padding and border are inside the width, or the guard below would be
+	   overshot by exactly the amount it was meant to save. */
+	box-sizing: border-box;
+	box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+	left: 0;
+	padding: 0.5em 0.75em 0.75em;
+	position: absolute;
+	top: calc(100% + 4px);
+	/* 25em is about 400px. On a phone the panel is absolutely positioned, so
+	   nothing would reflow around it — it would simply run off the screen. */
+	width: min( 25em, calc( 100vw - 2em ) );
+	z-index: 100;
+}
+
+.rapls-emoji__tabs {
+	border-bottom: 1px solid #dcdcde;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1px;
+	margin: 0 -0.75em 0.6em;
+	max-height: 6.5em;
+	overflow-y: auto;
+	padding: 0 0.75em;
+}
+
+.rapls-emoji__tab {
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: #50575e;
+	cursor: pointer;
+	font-size: 12px;
+	line-height: 1.6;
+	margin-bottom: -1px;
+	padding: 0.35em 0.6em;
+	white-space: nowrap;
+}
+
+.rapls-emoji__tab:hover,
+.rapls-emoji__tab:focus {
+	color: #2271b1;
+	outline: none;
+}
+
+.rapls-emoji__tab.is-active {
+	border-bottom-color: #2271b1;
+	color: #2271b1;
+	font-weight: 600;
+}
+
+.rapls-emoji__body {
+	/* About five rows. Every tab but the smallest overflows this, which is the
+	   point: the palette is meant to be scrolled, not to grow until the panel
+	   runs off the screen. */
+	max-height: 170px;
+	overflow-y: auto;
+	/* Reaching the end of the list must not start scrolling the page behind it. */
+	overscroll-behavior: contain;
+	padding-right: 2px;
+	/* Show the scrollbar rather than leaving it to appear on hover: a palette
+	   that looks complete but is not is worse than a visible track. */
+	scrollbar-color: #c3c4c7 transparent;
+	scrollbar-width: thin;
+}
+
+.rapls-emoji__body::-webkit-scrollbar {
+	width: 8px;
+}
+
+.rapls-emoji__body::-webkit-scrollbar-thumb {
+	background: #c3c4c7;
+	border-radius: 4px;
+}
+
+.rapls-emoji__body::-webkit-scrollbar-track {
+	background: #f6f7f7;
+	border-radius: 4px;
+}
+
+.rapls-emoji__grid {
+	display: grid;
+	gap: 2px;
+	grid-template-columns: repeat(8, 1fr);
+}
+
+.rapls-emoji__grid[hidden],
+.rapls-emoji__body > div[hidden] {
+	display: none;
+}
+
+.rapls-emoji__note {
+	border-top: 1px solid #f0f0f1;
+	color: #646970;
+	font-size: 11px;
+	line-height: 1.6;
+	margin: 0.6em 0 0;
+	padding-top: 0.5em;
+}
+
+.rapls-emoji__item {
+	background: none;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	cursor: pointer;
+	font-size: 19px;
+	line-height: 1.7;
+	padding: 0;
+}
+
+.rapls-emoji__item:hover,
+.rapls-emoji__item:focus {
+	background: #f0f0f1;
+	border-color: #c3c4c7;
+	outline: none;
+}
+
+.rapls-emoji__clear {
+	display: block;
+	margin-top: 0.75em;
+}
+
+/* --- narrow screens ------------------------------------------------------ */
+
+/*
+ * 782px is where WordPress itself switches the admin to its touch layout, so
+ * it is the breakpoint the rest of the screen is already using.
+ */
+@media (max-width: 782px) {
+
+	/* Title and hint side by side leaves the hint two or three words per line
+	   once the title has taken its share. Stacked, each gets the full width. */
+	.rapls-section__hint {
+		display: block;
+		margin: 0.2em 0 0;
+	}
+
+	/* The number-and-unit pairs are inline-flex and wrap as a group; without
+	   this the number field alone can still be wider than the screen. */
+	.rapls-field {
+		max-width: 100%;
+	}
+
+	.rapls-field input[type="number"],
+	.rapls-field__emoji {
+		max-width: 100%;
+	}
+
+	/* Five labels at 11px fit a phone only just; the middle three lose their
+	   share first, so the ends keep the scale readable. */
+	.rapls-scale__ticks {
+		font-size: 10px;
+	}
+}
